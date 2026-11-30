@@ -16,7 +16,7 @@ The server listens on port `3000` by default. Set `PORT` to change it, and `DATA
 ## Dependencies
 
 - `express`: HTTP server and routing
-- `multer`: parses `multipart/form-data` uploads and enforces the 32MB cap
+- `multer`: parses `multipart/form-data` uploads and enforces the 175MB cap
 - `archiver`: streams the per-tag zip download
 - `tsx`: runs the TypeScript source directly
 
@@ -188,7 +188,7 @@ Note: Uploading the same tag, username and filename again overwrites the existin
 | `authKey`  | must match `username` in `auth.json`  |
 | `username` | 64 characters max                     |
 | `tag`      | 64 characters max, must exist in tags |
-| `file`     | wav, mp3, flac or ogg; 32MB max       |
+| `file`     | wav, mp3, flac or ogg; 175MB max       |
 
 The file's name must be one safe path segment.
 

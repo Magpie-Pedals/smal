@@ -22,7 +22,7 @@ import {
 import { API_INDEX } from "./api-index";
 
 const PORT = Number(process.env.PORT ?? 3000);
-const MAX_FILE_SIZE = 32 * 1024 * 1024;
+const MAX_FILE_SIZE = 175 * 1024 * 1024;
 const MAX_SEGMENT_BYTES = 255;
 
 const LIMITS = {
@@ -386,7 +386,7 @@ app.post("/api/v1/useradd", async (req: Request, res: Response) => {
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
-    res.status(413).json({ error: "file must be 32mb or smaller" });
+    res.status(413).json({ error: "file must be 175mb or smaller" });
     return;
   }
   if (err instanceof BadRequest) {
